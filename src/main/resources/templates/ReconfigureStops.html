@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="ISO-8859-1">
+<title>Insert title here</title>
+</head>
+<body>
+
+</body>
+</html>
+
+
+
+					
+					
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="ISO-8859-1">
+<link rel="stylesheet"
+	href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/css/bootstrap.min.css"
+	integrity="sha384-BVYiiSIFeK1dGmJRAkycuHAHRg32OmUcww7on3RYdg4Va+PmSTsz/K68vbdEjh4u"
+	crossorigin="anonymous">
+<title>Add Bus</title>
+<style>
+	.container{
+	 margin-top:20px;
+	 margin-left:100px;
+	 margin-right:100px;
+	 padding:50px;
+	 padding-left:350px;
+	 padding-right:350px;	
+     background-color: #C3A9D0;
+     color:whitesmoke;
+     border-radius:20px;
+	}
+</style>
+</head>
+<body>
+<div class="container">
+<div class="row">
+	
+		<h3 style="text-align:center">Add Bus</h3>
+              <br>
+		<form th:action="@{/ReconfigureStops}" method="post" th:object="${newReconfig}">
+				<div class="form-group">
+		
+				<label class="control-label" for="stopChoosen">Service Name</label>
+				<select class="form-control" name="stopChoosen" th:field="*{stopName}">
+					<option value="0" > Choose Service @ Stop </option>
+					<option th:each="stop: ${stops}" th:value="${stop.name}" th:text="${stop.name} "></option>
+				</select>
+				<div class="form-group">
+					<label class="control-label" for="where">Role</label>
+						<select class="form-control" name="where" th:field="*{where}">
+							<option value="0" >Select before or After  </option>
+							<option value="1">After</option>
+							<option value="2">Before</option>
+						</select >
+					<div class="form-group">
+						<label class="control-label" for="newStopName"> Stop Name </label>
+						<input id="newStopName" class="form-control" th:field="*{newStopName}"
+							required autofocus="autofocus" />
+					</div>
+					
+					
+					<div class="form-group">
+						<button type="submit" class="btn btn-success">Save</button>
+					</div>
+			</div>
+			</div>
+		</form>
+	</div>
+</div>
+</body>
+</html>

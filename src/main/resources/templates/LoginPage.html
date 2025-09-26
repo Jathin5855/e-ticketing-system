@@ -1,0 +1,83 @@
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+<title> Login page </title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.0.0/dist/css/bootstrap.min.css" integrity="sha384-Gn5384xqQ1aoWXA+058RXPxPg6fy4IWvTNh0E263XmFcJlSAwiGgFAW/dAiS6JXm" crossorigin="anonymous">
+<style>
+   html,body{
+    	background: url("/Image15.jpg") no-repeat center center fixed; 
+	  -webkit-background-size: cover;
+	  -moz-background-size: cover;
+	  -o-background-size: cover;
+	  background-size: cover;
+   }
+   .cont {
+        overflow: hidden;
+        position: relative;
+        width: 700px;
+        height: 500px;
+        margin: 100px auto 200px;
+        background:#EDE6F4;
+        border-radius: 25px;
+    }
+    form {
+        position: relative;
+        width: 85%;
+        height: 100%;
+        padding-left: 100px;
+        text-align: left;
+        color:#989499;
+    }
+    
+    button {
+        display: block;
+        margin: 0 auto;
+        border-radius: 30px;
+        background-color: #EDE6F4;
+        font-size: 15px;
+        color: #989499;
+        width:50%;
+        height: 50px;
+        border-color: whitesmoke;
+        font-weight: 900;
+    }
+    .main {
+        font-size: 20px;
+        margin: 40px auto 50px;
+        text-align: center;
+    }
+</style>
+ </head>
+ <body>
+ 	<div >
+	  <th:block  th:if="${session.message}">
+	       <p class="alert alert-success" role="alert" >[[${session.message}]]</p>
+	       <th:block th:text="${#session.removeAttribute('message')}"></th:block>
+	   </th:block>
+     </div>
+     <div class="main">
+         <div class="cont">
+         <form th:action="@{/process-login}" method="post" th:object="${login}">
+         <br>
+             <h3 style="text-align: center;padding-top: 20px;color:#989499;">Welcome</h3>
+             <div class="form-group" >
+             <br>
+             <label for="username" style="font-size:medium;">Username</label>
+             <input type="text" class="form-control" id="username" th:field="*{username}" required autofocus="autofocus" />
+             <small id="text" class="form-text text-muted" style="font-size: small;">Please enter registered email Id</small>
+             </div>
+             <div class="form-group">
+             <label for="password" style="font-size:medium;">Password</label>
+             <input type="password" class="form-control" id="password" th:field="*{password}" required autofocus="autofocus" />
+             </div>
+             <br>
+             <div class="text-center">
+             <button type="submit" >LOGIN</button>
+             </div>
+             <div>
+             <a href ='/Registration' style="color:#989499;font-weight:bolder;font-size:14;text-align:centre">New Here?</a>
+             </div>
+         </form>
+     </div>
+     </div>
+ </body>
+</html>

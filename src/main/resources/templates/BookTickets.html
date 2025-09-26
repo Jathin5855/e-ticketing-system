@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="ISO-8859-1">
+<link rel="stylesheet"
+	href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/css/bootstrap.min.css"
+	integrity="sha384-BVYiiSIFeK1dGmJRAkycuHAHRg32OmUcww7on3RYdg4Va+PmSTsz/K68vbdEjh4u"
+	crossorigin="anonymous">
+<title>Ticket Booking</title>
+<style>
+	.container{
+     background-color: #C3A9D0;
+     height:1000px;
+	}
+</style>
+
+</head>
+<body>
+<div class="container">
+		<div class="row">
+			<div class="col-md-6 col-md-offset-3">
+				<div th:if="${param.success}">
+					<div class="alert alert-info">Registration Successful!!</div>
+				</div>
+
+				<h3>Book Tickets </h3>
+
+                <br>
+                <th:block  th:if="${session.message}">
+			       <p class="alert alert-success" role="alert" >[[${session.message}]]</p>
+			       <th:block th:text="${#session.removeAttribute('message')}"></th:block>
+			   </th:block>
+
+				<form th:action="@{/BookTickets}" method="post" th:object="${newBooking}">
+					
+					<label class="control-label" for="fromStopChoosen">From</label>
+				<select class="form-control" name="fromStopChoosen" th:field="*{fromId}">
+					<option value="0" > From Stop  </option>
+					<option th:each="stop : ${stops}" th:value="${stop.id}" th:text="${stop.name} "></option>
+				</select>
+				<label class="control-label" for="toStopChoosen">To</label>
+				<select class="form-control" name="toStopChoosen" th:field="*{toId}">
+					<option value="0" > To Stop  </option>
+					<option th:each="stop : ${stops}" th:value="${stop.id}" th:text="${stop.name} "></option>
+				</select>
+					
+					<div class="form-group">
+						<label class="control-label" for="date">Date</label>
+							<input type="date" onfocus="this.showPicker()" id="time" class="form-control" th:field="*{date}"
+							required autofocus="autofocus" />
+					</div>
+					<br>
+					<div class="form-group">
+					        <label for="options">Choose users</label>
+					        <div th:each="option, iterStat : ${users}" class="form-check">
+					            <input type="checkbox" th:field="*{selectedOptions}" th:value="${iterStat.index + 1}" th:id="'option-' + ${iterStat.index}" class="form-check-input"/>
+					            <label th:for="'option-' + ${iterStat.index}" class="form-check-label" th:text="${option.firstName}+' '+${option.lastName}"></label>
+					        </div>
+					</div>
+					
+					<div class="form-group">
+						<button type="submit" class="btn btn-success">Find</button>
+					</div>
+					
+					<div th:if= "${busDetails != null}">
+                
+			                <table border="1" class = "table table-striped table-responsive-md">
+						<thead>
+							<tr>
+								<th>From</th>
+								<th>To</th>
+								<th>Start Time</th>
+								<th>Bus Name</th>
+								<th>Bus Type</th>
+								<th>Price</th>
+								<th> Actions</th>
+							</tr>
+						</thead>
+						<tbody>
+							<tr th:each="bus : ${busDetails}">
+							<td th:text="${bus.fromStop}"></td>
+								<td th:text="${bus.toStop}"></td>
+								<td th:text="${bus.startTime}"></td>
+								<td th:text="${bus.serviceName}"></td>
+								<td th:text="${bus.serviceType}"></td>
+								<td th:text="${bus.price}"></td>
+								<td> <a th:href="@{/book/{name}(name=${bus.id}+'@'+${newBooking.date}+'@'+${newBooking.fromId}+'@'+${newBooking.toId}+'@'+${selected})}"  class="btn btn-primary">Book</a>
+								</td>
+							</tr>
+						</tbody>
+					</table>
+                </div>
+                
+					</form>
+			</div>
+		</div>
+	</div>
+</body>
+</html>

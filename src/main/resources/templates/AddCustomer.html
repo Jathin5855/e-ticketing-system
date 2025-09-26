@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="ISO-8859-1">
+<link rel="stylesheet"
+	href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/css/bootstrap.min.css"
+	integrity="sha384-BVYiiSIFeK1dGmJRAkycuHAHRg32OmUcww7on3RYdg4Va+PmSTsz/K68vbdEjh4u"
+	crossorigin="anonymous">
+<title>Add profile</title>
+<style>
+	.container{
+	
+     background-color: #C3A9D0;
+     color:whitesmoke;
+	}
+</style>
+</head>
+<body>
+<div class="container">
+		<div class="row">
+			<div class="col-md-6 col-md-offset-3">
+				<div th:if="${param.success}">
+					<div class="alert alert-info">Registration Successful!!</div>
+				</div>
+
+				<h3>Profile Details</h3>
+
+                <br>
+                
+
+				<form th:action="@{/AddCustomer}" method="post" th:object="${newProfile}">
+					
+					<div class="form-group">
+						<label class="control-label" for="firstName">First Name </label>
+						<input id="firstName" class="form-control" th:field="*{firstName}"
+							required autofocus="autofocus" />
+					</div>
+					
+					<div class="form-group">
+						<label class="control-label" for="lastName">Last Name </label>
+						<input id="lastName" class="form-control" th:field="*{lastName}"
+							required autofocus="autofocus" />
+					</div>
+					<div class="form-group">
+					<label class="control-label" for="gender">Gender</label>
+						<select class="form-control" name="gender" th:field="*{gender}">
+							<option value="0" >Select gender </option>
+							<option value="M">M</option>
+							<option value="F">F</option>
+						</select >
+					</div>	
+					<div class="form-group">
+						<label class="control-label" for="emailId"> Email ID</label>
+						<input id="emailId" class="form-control" th:field="*{emailId}"
+							required autofocus="autofocus" />
+					</div>
+					<div class="form-group">
+						<label class="control-label" for="phoneNumber"> Contact No.</label>
+						<input id="phoneNumber" class="form-control" th:field="*{phoneNumber}"
+							required autofocus="autofocus" />
+					</div>				
+					
+					<div class="form-group">
+						<label class="control-label" for="age">Age </label>
+						<input id="age" class="form-control" th:field="*{age}"
+							required autofocus="autofocus" />
+					</div>
+					
+					
+                    <div class="form-group">
+                    	<h6>Address</h6>
+						<label class="control-label" for="hNo"> HNo.</label>
+						<input id="hNo" class="form-control" th:field="*{address.hNo}"
+							required autofocus="autofocus" />
+					</div>
+					
+					<div class="form-group">
+						<label class="control-label" for="streetName"> Street Name </label>
+						<input id="streetName" class="form-control" th:field="*{address.streetName}"
+							required autofocus="autofocus" />
+					</div>
+					
+					<div class="form-group">
+						<label class="control-label" for="streetType"> Street Type </label>
+						<input id="streetType" class="form-control" th:field="*{address.streetType}"
+							required autofocus="autofocus" />
+					</div>
+					<div class="form-group">
+						<label class="control-label" for="zipCode"> Zipcode </label>
+						<input id="zipCode" class="form-control" th:field="*{address.zipCode}"
+							required autofocus="autofocus" />
+					</div>
+					
+					<div class="form-group">
+						<button type="submit" class="btn btn-success">Save</button>
+					</div>
+					
+				</form>
+			</div>
+		</div>
+	</div>
+</body>
+</html>

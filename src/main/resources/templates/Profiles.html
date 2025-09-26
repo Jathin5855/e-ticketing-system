@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head >
+<meta charset="ISO-8859-1">
+<head>
+<title>User Dashboard</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.0.0/dist/css/bootstrap.min.css" integrity="sha384-Gn5384xqQ1aoWXA+058RXPxPg6fy4IWvTNh0E263XmFcJlSAwiGgFAW/dAiS6JXm" crossorigin="anonymous">
+<script>
+     var login = document.getElementByName("login");
+	 if(login==null)
+	 { 
+		 window.location.href='/LoginPage';
+	 }
+</script>
+<style>
+html,body{
+
+ 	background: url("/Image15.jpg") no-repeat center center fixed; 
+	  -webkit-background-size: cover;
+	  -moz-background-size: cover;
+	  -o-background-size: cover;
+	  background-size: cover;
+ 
+}
+ .sideBar{
+     font-size: 20px;
+     width: 20%;
+     height: 300px;
+     margin: 100px 100px 0px 100px;
+     padding-top: 20px;
+     border-radius: 10px;
+     text-align: center;
+     background-color: #C3A9D0;
+     color:whitesmoke;
+     padding-top: 30px;
+     float:left
+     
+     
+ }
+ .main_container{
+     font-size: 20px;
+     height: 500px;
+     width: 800px;
+     margin-top : 100px;
+     margin-left : 0px;
+     border-radius: 10px;
+     padding:10px;
+     background-color: #C3A9D0;
+     color:whitesmoke;
+     float:left;
+ }
+.secondSideBar{
+    font-size: 20px;
+    margin-left: 100px;
+    width: 20%;
+    height: 220px;
+    background-color: #C3A9D0;
+    color:whitesmoke;
+    float:left;
+    border-radius: 10px;
+    text-align:center;
+}
+ .sideBar a 
+ {
+     font-weight: 40%;
+     font-size: 24;
+     font-style: italic;
+ }
+ .list-group-item
+ {
+ 	background-color:#C3A9D0;
+ 	color:whitesmoke;
+ }
+ .navbar-custom {
+     background-color:#C3A9D0;
+     border-bottom-right-radius:25px;
+     border-bottom-left-radius: 25px;
+ }
+ .navbar-custom a {
+     color:whitesmoke;
+     font-weight: bold;
+     font-size: 24;
+     font-style: italic;
+ }
+ .button_style{
+     background-color: #F3405E;
+     border-radius: 25px;
+     height: 40px;
+     width: 150px;
+     border-color: whitesmoke;
+     color: whitesmoke;
+     font-weight: 700;
+     font-style: italic;
+ }
+ </style>
+</head>
+<body>
+	
+    <nav class="navbar navbar-custom">
+        <div class="container-fluid">
+          <a class="navbar-brand" href="/UserDashboard">User Dashboard</a>
+          <ul class="nav navbar-nav navbar-right">             
+            <li style="align-content:center">
+                <form action="/Logout">
+                <button type="submit" class="button_style">Logout</button>
+                </form>
+            </li>
+        </ul>
+        </div>
+      </nav>
+      <div th:if="${param.success}">
+			<div class="alert alert-info"> Successful!!</div>
+	  </div>
+	  
+	  
+	  
+    <div class="sideBar">
+    	<a style="font-weight: bolder;"> MENU </a> <br> <br>
+    	<div class="list-group list-group-flush"> 
+        <a href="/BookTickets" class="list-group-item"> <strong> Book Tickets </strong></a>
+        <a href="/UserSearch" class="list-group-item"> <strong> Search Buses </strong></a>
+        <a href="/AddCustomer" class="list-group-item"> <strong> Add person details</strong></a>
+        <a href="/Profiles" class="list-group-item"> <strong> Profiles existing</strong></a>
+        </div>
+    </div>
+    <div class="main_container">
+	<h4 style="padding-top:50px;text-align:center"> Profiles :</h4>
+	<div th:each="profile : ${profiles}">
+	    <p style="text-align:center">
+		     <span th:text="${profile.firstName} +' '+${profile.lastName}"></span>
+		</p>
+	</div>
+    </div>
+    
+</body>
+</html>

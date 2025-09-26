@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head >
+<meta charset="ISO-8859-1">
+<head>
+<title>User Dashboard</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.0.0/dist/css/bootstrap.min.css" integrity="sha384-Gn5384xqQ1aoWXA+058RXPxPg6fy4IWvTNh0E263XmFcJlSAwiGgFAW/dAiS6JXm" crossorigin="anonymous">
+<script>
+     var login = document.getElementByName("login");
+	 if(login==null)
+	 { 
+		 window.location.href='/LoginPage';
+	 }
+</script>
+<style>
+html,body{
+
+ 	background: url("/Image15.jpg") no-repeat center center fixed; 
+	  -webkit-background-size: cover;
+	  -moz-background-size: cover;
+	  -o-background-size: cover;
+	  background-size: cover;
+ 
+}
+ .sideBar{
+     font-size: 20px;
+     width: 20%;
+     min-width: 200px;
+     height: 300px;
+     margin: 100px 20px 0px 100px;
+     padding-top: 20px;
+     border-radius: 10px;
+     text-align: center;
+     background-color: #C3A9D0;
+     color:whitesmoke;
+     padding-top: 30px;
+     float:left
+ }
+ .main_container{
+     font-size: 18px;
+     min-height: 600px;
+     width: 70%;
+     margin-top : 100px;
+     margin-left : 20px;
+     border-radius: 10px;
+     padding: 30px;
+     background-color: #C3A9D0;
+     color:whitesmoke;
+     float:left;
+     overflow-x: auto;
+ }
+
+ .sideBar a 
+ {
+     font-weight: 40%;
+     font-size: 24;
+     font-style: italic;
+ }
+ .list-group-item
+ {
+ 	background-color:#C3A9D0;
+ 	color:whitesmoke;
+ }
+ .navbar-custom {
+     background-color:#C3A9D0;
+     border-bottom-right-radius:25px;
+     border-bottom-left-radius: 25px;
+ }
+ .navbar-custom a {
+     color:whitesmoke;
+     font-weight: bold;
+     font-size: 24;
+     font-style: italic;
+ }
+ .button_style{
+     background-color: #F3405E;
+     border-radius: 25px;
+     height: 40px;
+     width: 150px;
+     border-color: whitesmoke;
+     color: whitesmoke;
+     font-weight: 700;
+     font-style: italic;
+ }
+ thead th {
+  font-size: 0.9em;
+  padding: 12px 8px !important;
+  height: 35px;
+  white-space: nowrap;
+  min-width: 80px;
+}
+tbody td {
+  font-size: 0.85em;
+  padding: 10px 8px !important;
+  white-space: nowrap;
+  max-width: 120px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Responsive design */
+@media (max-width: 1200px) {
+    .main_container {
+        width: 65%;
+    }
+    .sideBar {
+        width: 25%;
+    }
+}
+
+@media (max-width: 768px) {
+    .sideBar, .main_container {
+        width: 95%;
+        margin: 20px auto;
+        float: none;
+    }
+    .sideBar {
+        margin-bottom: 20px;
+    }
+}
+ </style>
+</head>
+<body>
+	
+    <nav class="navbar navbar-custom">
+        <div class="container-fluid">
+          <a class="navbar-brand" href="/UserDashboard">User Dashboard</a>
+          <ul class="nav navbar-nav navbar-right">             
+            <li style="align-content:center">
+                <form action="/Logout">
+                <button type="submit" class="button_style">Logout</button>
+                </form>
+            </li>
+        </ul>
+        </div>
+      </nav>
+     <th:block  th:if="${session.message}">
+	       <p class="alert alert-success" role="alert" >[[${session.message}]]</p>
+	       <th:block th:text="${#session.removeAttribute('message')}"></th:block>
+	   </th:block>
+	   
+	   <th:block  th:if="${session.message2}">
+	       <p class="alert alert-danger" role="alert" >[[${session.message2}]]</p>
+	       <th:block th:text="${#session.removeAttribute('message2')}"></th:block>
+	   </th:block>
+	  
+    <div class="sideBar">
+    	<a style="font-weight: bolder;"> MENU </a> <br> <br>
+    	<div class="list-group list-group-flush"> 
+        <a href="/BookTickets" class="list-group-item"> <strong> Book Tickets </strong></a>
+        <a href="/UserSearch" class="list-group-item"> <strong> Search Buses </strong></a>
+        <a href="/AddCustomer" class="list-group-item"> <strong> Add person details</strong></a>
+        <a href="/Profiles" class="list-group-item"> <strong> Profiles existing</strong></a>
+        </div>
+    </div>
+    <div class="main_container">
+		<h4 style="padding-top:50px;padding-left:50px"> Your bookings :</h4>
+		
+                 
+        <div class="table-responsive">
+        <table class = "table table-striped table-bordered table-hover">
+            <thead class = "thead-light" style="color:#C3A9D0">
+                <tr>
+                    <th> Booking ID </th>
+                    <th> Service </th>
+                    <th> Type </th>
+                    <th> Route </th>
+                    <th> From </th>
+                    <th> To </th>
+                    <th> Date </th>
+                    <th> Time </th>
+                    <th> Price </th>
+                </tr>
+            </thead>
+            
+            <tbody>
+                <tr th:each = "booking : ${bookings}">
+                    <td th:text = "${booking.bookingId}"></td>
+                    <td th:text = "${booking.serviceName}"></td>
+                    <td th:text = "${booking.serviceType}"></td>
+                    <td th:text = "${booking.routeDetails}"></td>
+                    <td th:text = "${booking.fromStop}"></td>
+                    <td th:text = "${booking.toStop}"></td>
+                    <td th:text = "${booking.date}"></td>
+                    <td th:text = "${booking.startTime} + ' - ' + ${booking.endTime}"></td>
+                    <td th:text = "'$' + ${booking.price}"></td>
+                </tr>
+            </tbody>
+        </table>
+        </div>
+        <br>
+    
+    </div>
+    
+</body>
+</html>
